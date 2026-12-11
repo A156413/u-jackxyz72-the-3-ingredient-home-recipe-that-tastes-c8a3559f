@@ -38,6 +38,10 @@ LINE = (
 OUTPUT_PATH = "/output/entry.txt"
 MAX_CHARS = 160
 
+# The brief promises exactly three ingredients; the line must name all
+# three so the count is honest and no fourth ingredient sneaks in.
+INGREDIENTS = ("mushrooms", "butter", "sourdough")
+
 
 def validate(text: str) -> str:
     """Return text unchanged if it satisfies the gate, else raise."""
@@ -50,6 +54,10 @@ def validate(text: str) -> str:
     count = len(text)
     if not 1 <= count <= MAX_CHARS:
         raise ValueError(f"entry is {count} characters; gate allows 1..{MAX_CHARS}")
+    lowered = text.lower()
+    missing = [name for name in INGREDIENTS if name not in lowered]
+    if missing:
+        raise ValueError(f"entry must name all three ingredients; missing {missing}")
     text.encode("utf-8")  # raises if the text cannot be UTF-8
     return text
 
